@@ -13,11 +13,12 @@ class PageParser(HTMLParser):
     def __init__(self):
         super().__init__()
         self.title, self.og_title, self.og_image = "", None, None
-        self.images, self._in_title = [], False
+        self.images, self._in_title, self._title_done = [], False, False
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
-        if tag == "title":
+        if tag == "title" and not self._title_done:
+            # nur der Seitentitel im <head>, nicht <title> in Inline-SVGs
             self._in_title = True
         elif tag == "meta" and a.get("property") == "og:title":
             self.og_title = a.get("content")
@@ -29,8 +30,8 @@ class PageParser(HTMLParser):
                 self.images.append(a["src"])
 
     def handle_endtag(self, tag):
-        if tag == "title":
-            self._in_title = False
+        if tag == "title" and self._in_title:
+            self._in_title, self._title_done = False, True
 
     def handle_data(self, data):
         if self._in_title:

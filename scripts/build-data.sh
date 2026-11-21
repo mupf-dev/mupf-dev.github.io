@@ -21,6 +21,10 @@ gh api --paginate "users/$OWNER/repos?per_page=100&type=owner" \
           created: .created_at,
           updated: .pushed_at
         })
+      # Website-Repos, deren Seite schon die Homepage eines Code-Repos ist, nicht doppelt zeigen
+      | (map({name, home: (.homepage // "" | sub("/$"; ""))})) as $homes
+      | map(select(.name as $n | (.pages // "" | sub("/$"; "")) as $p
+          | $p == "" or ([$homes[] | select(.name != $n and .home == $p)] | length) == 0))
       | sort_by(.updated) | reverse
       | {owner: $owner, generated: (now | todate), repos: .}
     ' > "$OUT"

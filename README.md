@@ -7,7 +7,8 @@ Die Projektliste wird nicht von Hand gepflegt: Der Workflow `.github/workflows/p
 einmal täglich alle öffentlichen, eigenen Repositories (ohne Forks) über die GitHub-API aus, erzeugt daraus
 `repos.json` und veröffentlicht die Seite. Hat ein Repository GitHub Pages aktiviert, verlinkt die Karte direkt
 auf dessen Projektseite; Titel und Screenshots werden automatisch von dieser Projektseite übernommen
-(`og:image` und die Bilder auf der Seite, `scripts/enrich.py`).
+(`og:image` und die Bilder auf der Seite, `scripts/enrich.py`). Ist die Projektseite eines reinen Website-Repos
+(z. B. `aigw-site`) als Homepage eines Code-Repos eingetragen (`ai-gw`), erscheint nur die Karte des Code-Repos.
 
 Lokal testen:
 
