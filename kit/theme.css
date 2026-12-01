@@ -1,0 +1,29 @@
+/* SPDX-FileCopyrightText: 2026 site-kit contributors
+   SPDX-License-Identifier: AGPL-3.0-or-later
+   Akzent Portfolio: Beere, eigener Ton abseits aller Projektfamilien. Prüfen: python3 tools/contrast.py */
+:root {
+  --accent: #a3275f;
+  --accent-hover: #87204f;
+  --on-accent: #ffffff;
+  --accent-text: #9c255b;
+  --accent-soft: #f8e1ec;
+  --accent-soft-fg: #7a1d48;
+  --focus: #a3275f;
+  --h-accent: #f06aa6;
+  --h-accent-text: #ff94c2;
+  --h-on-accent: #1f0712;
+  --h-soft: #3a1828;
+  --h-soft-fg: #ffb8d6;
+  --h-glow: 240 106 166;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #f06aa6;
+    --accent-hover: #ff94c2;
+    --on-accent: #1f0712;
+    --accent-text: #ff94c2;
+    --accent-soft: #3a1828;
+    --accent-soft-fg: #ffb8d6;
+    --focus: #ff94c2;
+  }
+}

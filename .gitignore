@@ -1,2 +1,8 @@
 repos.json
 _site/
+docs/
+__pycache__/
+.leak-patterns.local
+repos.json
+content/seiten/index.md
+content/en/seiten/index.md

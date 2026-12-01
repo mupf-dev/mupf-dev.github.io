@@ -24,15 +24,14 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Repository-Liste erzeugen
+      - name: Repository-Liste erzeugen und Seite bauen (site-kit)
         env:
           GH_TOKEN: ${{ github.token }}
           OWNER: ${{ github.repository_owner }}
         run: |
-          mkdir -p _site
-          ./scripts/build-data.sh _site/repos.json
-          cp index.html og.jpg _site/
-          python3 -I scripts/prerender.py _site/repos.json _site
+          ./scripts/build-data.sh repos.json
+          python3 build.py --out _site
+          cp static/og.jpg _site/og.jpg
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
