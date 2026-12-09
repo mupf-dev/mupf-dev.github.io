@@ -104,7 +104,7 @@ NAV_BREAKPOINTS = (900, 800, 700)
 
 sitekit.configure(
     root=ROOT, site_name=SITE_NAME, site_short=SITE_SHORT, base_path=BASE_PATH,
-    site_url=SITE_URL, og_image="assets/og.jpg", stage="",
+    site_url=SITE_URL, og_image="assets/og.jpg", stage="", portfolio_url="",
     nav_breakpoints=NAV_BREAKPOINTS, langs=LANGS, logo_svg=LOGO_SVG,
 )
 
