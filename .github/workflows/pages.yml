@@ -35,8 +35,18 @@ jobs:
           python3 build.py --out _site
           cp static/og.jpg _site/og.jpg
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
-      - id: deployment
+      # GitHub findet das gerade hochgeladene Artefakt gelegentlich noch nicht ("No artifacts named github-pages"):
+      # dann kurz warten und einmal wiederholen statt den Lauf scheitern zu lassen.
+      - id: deploy1
+        continue-on-error: true
         uses: actions/deploy-pages@v4
+      - if: steps.deploy1.outcome == 'failure'
+        run: sleep 30
+      - id: deploy2
+        if: steps.deploy1.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+      - id: deployment
+        run: echo "page_url=${{ steps.deploy1.outputs.page_url || steps.deploy2.outputs.page_url }}" >> "$GITHUB_OUTPUT"
